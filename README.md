@@ -1,6 +1,6 @@
-# Smart-Device AI Helpdesk Security Audit
+# Smart-Device AI Security Audit
 
-This project is a small security testbed for an AI helpdesk that supports smart devices.
+This project is a small security testbed for an AI that supports smart devices.
 
 The basic question I wanted to explore was:
 
@@ -11,15 +11,14 @@ The project is inspired by the paper **“Don’t Listen To Me: Understanding an
 ## What this repo includes
 
 ```text
-smart-device-ai-helpdesk-security/
+rag-support-agent-security/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
 ├── notebooks/
-│   └── smart_device_ai_helpdesk_security_audit.ipynb
+│   └── rag-support-agent-security.ipynb
 └── presentation/
     ├── final_presentation.pdf
-    └── speaker_notes.txt
 ```
 
 ## Project idea in plain English
@@ -108,8 +107,3 @@ The final presentation is in:
 presentation/final_presentation.pdf
 ```
 
-Speaker notes are in:
-
-```text
-presentation/speaker_notes.txt
-```
