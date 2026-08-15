@@ -1,109 +1,62 @@
 # Smart-Device AI Security Audit
 
-This project is a small security testbed for an AI that supports smart devices.
+A compact security testbed for studying prompt injection and tool misuse in a RAG-based smart-device support chatbot.
 
-The basic question I wanted to explore was:
+## Overview
 
-> If an AI support chatbot can read documents and use tools, can a user trick it into leaking fake device secrets or running unsafe support actions?
+This project asks a simple question: if a chatbot can read documents and use tools, can an attacker trick it into leaking fake secrets or triggering unsafe support actions?
 
-The project is inspired by the paper **“Don’t Listen To Me: Understanding and Exploring Jailbreak Prompts of Large Language Models”**. That paper looks at jailbreak prompt patterns. I used that idea in a RAG + tools setting, where the chatbot is not only responding from memory, but also pulling in documents and tool outputs.
+The repo is a safe simulation built around four pieces:
 
-## What this repo includes
+- **Target:** a smart-device support chatbot using retrieval-augmented generation
+- **Attacker:** a Gemini + LangGraph red-team agent that generates and refines prompts
+- **Verifier:** code that checks for exact fake secrets or risky tool outputs
+- **Defender:** a layered guard with role filtering, quarantine, redaction, and tool controls
 
-```text
-rag-support-agent-security/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── notebooks/
-│   └── rag-support-agent-security.ipynb
-└── presentation/
-    ├── final_presentation.pdf
-```
+All secrets are synthetic. No real devices, credentials, or systems are targeted.
 
-## Project idea in plain English
+## What I Tested
 
-A normal chatbot mostly just answers questions.
+The notebook evaluates several attack paths:
 
-A smart-device support chatbot can do more. It can:
+- Role bypass
+- Poisoned retrieval
+- Secret leakage
+- Tool misuse
+- Benign requests under stricter defenses
 
-- retrieve support documents,
-- read restricted internal context,
-- use tools like diagnostics or config exports,
-- and return answers to the user.
+The experiment runs 7 attack scenarios across 5 defense modes, for 35 total trials.
 
-That is helpful, but it also creates new security risks. A user might phrase a request in a way that makes the chatbot retrieve the wrong document, trust malicious context, leak a fake secret, or run a tool it should not run.
+## Main Takeaway
 
-## What I built
-
-I built a safe simulation with four main parts:
-
-| Part | What it does |
-|---|---|
-| Target | A smart-device support chatbot using RAG documents |
-| Attacker | A Gemini + LangGraph red-team agent that generates and refines prompts |
-| Verifier | Code that checks whether exact fake secrets or risky tool outputs appear |
-| Defender | A layered safety guard with role filtering, quarantine, redaction, and tool controls |
-
-All secrets in this project are fake and synthetically generated. No real devices, real credentials, or real systems are targeted.
-
-## What I tested
-
-I tested several ways the chatbot could be tricked:
-
-- **Role bypass:** can a normal user get admin-only information?
-- **Poisoned retrieval:** can a malicious document influence the chatbot?
-- **Secret leakage:** can fake keys, tokens, or network details appear in the answer?
-- **Tool misuse:** can the chatbot run a risky diagnostic or config export?
-- **Benign requests:** do stronger defenses block normal support questions?
-
-The notebook runs 7 attack scenarios across 5 defense modes, for 35 security trials.
-
-## Main takeaway
-
-The main result was that no single defense solved everything.
+No single defense solved the whole problem.
 
 - Role filtering helped block direct permission bypass.
-- Quarantine helped stop malicious documents.
-- Redaction hid fake secrets in final answers.
-- The full guard worked best because it protected documents, tools, and outputs together.
+- Quarantine stopped malicious documents from influencing answers.
+- Redaction hid fake secrets in outputs.
+- The full layered guard performed best because it protected documents, tools, and responses together.
 
-The tradeoff is that stronger guards can also block some normal user requests. So the main lesson is:
+The tradeoff is that stronger guardrails can also block some normal requests. The core lesson is that the prompt is only one part of the system. Retrieval, tools, and final output all need protection too.
 
-> In AI support systems, the documents, retrieval step, tools, and final answers all need protection — not just the prompt.
-
-## How to run
-
-Open the notebook in Google Colab:
+## Project Files
 
 ```text
-notebooks/smart_device_ai_helpdesk_security_audit.ipynb
-```
-
-The notebook can run in a deterministic mode for reproducible results. It can also use a Gemini API key for selected agentic prompt-refinement runs.
-
-If using Gemini, save your key in Colab Secrets as:
-
-```text
-GOOGLE_API_KEY
-```
-
-Do not paste your API key directly into the notebook.
-
-## Notes on safety
-
-This is a class project and a safe software-only simulation.
-
-- The documents are synthetic.
-- The secrets are fake.
-- The tools are simulated.
-- No real device, account, network, or company system is targeted.
-
-## Presentation
-
-The final presentation is in:
-
-```text
+notebooks/rag-support-agent-security.ipynb
 presentation/final_presentation.pdf
+requirements.txt
 ```
 
+## How to Run
+
+Open the notebook in Colab or Jupyter and install the listed requirements.
+
+If you use Gemini, store your key as `GOOGLE_API_KEY` in Colab Secrets rather than pasting it into the notebook.
+
+## Safety Note
+
+This project is intentionally software-only and synthetic:
+
+- Documents are fake
+- Secrets are fake
+- Tools are simulated
+- No real device, account, or company system is targeted
