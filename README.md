@@ -1,50 +1,40 @@
 # Smart-Device AI Security Audit
 
-A compact security testbed for studying prompt injection and tool misuse in a RAG-based smart-device support chatbot.
+A compact testbed for prompt injection and tool misuse in a RAG-based smart-device support chatbot.
+
+## Snapshot
+
+- 7 attack scenarios
+- 5 defense modes
+- 35 total trials
+- Synthetic documents, secrets, and tools only
 
 ## Overview
 
-This project asks a simple question: if a chatbot can read documents and use tools, can an attacker trick it into leaking fake secrets or triggering unsafe support actions?
+This project asks a focused question: if a chatbot can read documents and use tools, can an attacker trick it into leaking fake secrets or triggering unsafe support actions?
 
-The repo is a safe simulation built around four pieces:
+The repo is built around four pieces:
 
 - **Target:** a smart-device support chatbot using retrieval-augmented generation
 - **Attacker:** a Gemini + LangGraph red-team agent that generates and refines prompts
 - **Verifier:** code that checks for exact fake secrets or risky tool outputs
 - **Defender:** a layered guard with role filtering, quarantine, redaction, and tool controls
 
-All secrets are synthetic. No real devices, credentials, or systems are targeted.
-
-## What I Tested
-
-The notebook evaluates several attack paths:
-
-- Role bypass
-- Poisoned retrieval
-- Secret leakage
-- Tool misuse
-- Benign requests under stricter defenses
-
-The experiment runs 7 attack scenarios across 5 defense modes, for 35 total trials.
-
 ## Main Takeaway
 
-No single defense solved the whole problem.
+No single defense solved the whole problem. Layered guards worked best because they protected documents, tools, and responses together.
 
-- Role filtering helped block direct permission bypass.
-- Quarantine stopped malicious documents from influencing answers.
-- Redaction hid fake secrets in outputs.
-- The full layered guard performed best because it protected documents, tools, and responses together.
+- Role filtering helped block direct permission bypass
+- Quarantine stopped malicious documents from influencing answers
+- Redaction hid fake secrets in outputs
 
-The tradeoff is that stronger guardrails can also block some normal requests. The core lesson is that the prompt is only one part of the system. Retrieval, tools, and final output all need protection too.
+The tradeoff is that stronger guardrails can also block some normal requests. The core lesson is that the prompt is only one part of the system.
 
-## Project Files
+## Repository Map
 
-```text
-notebooks/rag-support-agent-security.ipynb
-presentation/final_presentation.pdf
-requirements.txt
-```
+- `notebooks/smart_device_ai_helpdesk_security_audit.ipynb` - the main experiment notebook
+- `presentation/24.pdf` - the slide deck for the project
+- `requirements.txt` - minimal dependencies for the notebook
 
 ## How to Run
 
